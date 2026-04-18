@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Security Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:#eef0f5;color:#1a1a2e;direction:rtl}
+header{background:#1a237e;color:#fff;padding:14px 16px 10px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+header h1{font-size:1.15rem;font-weight:900}
+header p{font-size:.78rem;color:rgba(255,255,255,.75);margin-top:3px}
+.pw{background:rgba(255,255,255,.2);border-radius:10px;height:5px;margin-top:8px;overflow:hidden}
+.pb{height:100%;background:#90caf9;border-radius:10px;width:0%;transition:width .4s}
+.ts{display:flex;justify-content:center;gap:12px;margin-top:7px;font-size:.76rem;color:#fff;flex-wrap:wrap}
+.ts span{display:flex;align-items:center;gap:3px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.banner{background:#283593;color:#fff;display:flex;justify-content:center;gap:10px;padding:7px 14px;font-size:.8rem;font-weight:700;flex-wrap:wrap}
+.bi{background:rgba(255,255,255,.15);padding:4px 11px;border-radius:20px}
+.ctrl{background:#fff;border-bottom:1px solid #e0e0e0;padding:9px 14px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;position:sticky;top:112px;z-index:90}
+.btn{padding:7px 14px;border:none;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:.83rem;font-weight:700;cursor:pointer}
+.b1{background:#1a237e;color:#fff}.b2{background:#fff;border:2px solid #1a237e;color:#1a237e}
+.b3{background:#1b5e20;color:#fff}.b4{background:#b71c1c;color:#fff}
+.tabs{display:flex;gap:7px;justify-content:center;padding:9px 14px;flex-wrap:wrap;background:#eef0f5}
+.tab{padding:5px 13px;border-radius:20px;font-family:'Tajawal',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;border:2px solid #c5cae9;background:#fff;color:#757575}
+.tab.on{background:#1a237e;color:#fff;border-color:#1a237e}
+main{max-width:800px;margin:0 auto;padding:12px 13px 80px}
+.qc{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:15px;border:2px solid #e0e0e0;overflow:hidden}
+.qc.cc{border-color:#43a047}.qc.wc{border-color:#e53935}.qc.sc{border-color:#fb8c00}
+.qh{padding:13px 15px 7px;display:flex;align-items:flex-start;gap:9px}
+.qb{font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.mc{background:#e8eaf6;color:#1a237e}.tf{background:#f3e5f5;color:#6a1b9a}
+.qt{font-size:.92rem;font-weight:700;line-height:1.6;flex:1}
+.tt{font-size:.7rem;color:#6a1b9a;font-weight:700;display:block;margin-bottom:3px}
+.opts{padding:2px 15px 11px;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:8px 12px;border-radius:8px;border:2px solid #e0e0e0;cursor:pointer;font-size:.88rem;line-height:1.5;background:#fafafa;color:#1a1a2e;user-select:none}
+.opt:hover{border-color:#3949ab;background:#e8eaf6}
+.opt.sel{border-color:#3949ab;background:#e8eaf6}
+.opt.cor{border-color:#43a047 !important;background:#e8f5e9 !important;font-weight:700}
+.opt.wrg{border-color:#e53935 !important;background:#ffebee !important}
+.opt.lk{cursor:default}
+.ol{font-weight:900;color:#1a237e;min-width:18px;font-size:.85rem;flex-shrink:0}
+.opt.cor .ol{color:#1b5e20}.opt.wrg .ol{color:#b71c1c}
+.qf{padding:0 15px 12px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.fb{padding:6px 13px;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:.82rem;font-weight:700;border:none;cursor:pointer}
+.fb:disabled{opacity:.35;cursor:default}
+.fc{background:#1a237e;color:#fff}.fs{background:#fb8c00;color:#fff}.fe{background:#ede7f6;color:#4527a0}
+.ri{font-size:1rem}
+.ex{margin:0 15px 12px;background:#f3f4ff;border-right:4px solid #1a237e;border-radius:8px;padding:10px 12px;font-size:.85rem;line-height:1.75;color:#1a237e;display:none}
+.ex.show{display:block}
+#ss{display:none;text-align:center;padding:40px 14px 60px}
+.sr{width:120px;height:120px;border-radius:50%;background:#1a237e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.9rem;font-weight:900;box-shadow:0 4px 20px rgba(26,35,126,.3)}
+.sr small{font-size:.82rem;opacity:.8;margin-top:2px}
+.si{color:#616161;font-size:.92rem;line-height:2.2;margin-bottom:22px;background:#fff;border-radius:12px;padding:15px 18px;box-shadow:0 2px 8px rgba(0,0,0,.08);display:inline-block;min-width:250px;text-align:right}
+.si b{color:#1a1a2e}
+.empty{text-align:center;padding:50px 18px;color:#757575;font-size:.95rem}
+#st{position:fixed;bottom:16px;left:16px;background:#1a237e;color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:200;display:none;align-items:center;justify-content:center}
+#st.show{display:flex}
+</style>
+</head>
+<body>
+<header>
+<h1>🔐 اختبار أمن الشبكات</h1>
+<p id="hs">0 / 274 سؤال تم التفاعل معه</p>
+<div class="pw"><div class="pb" id="pb"></div></div>
+<div class="ts">
+<span><span class="dot" style="background:#90caf9"></span>الكل: <b id="stt">274</b></span>
+<span><span class="dot" style="background:#a5d6a7"></span>صح: <b id="stc">0</b></span>
+<span><span class="dot" style="background:#ef9a9a"></span>خطأ: <b id="stw">0</b></span>
+<span><span class="dot" style="background:#ffcc80"></span>تجاوز: <b id="sts">0</b></span>
+</div>
+</header>
+<div class="banner">
+<div class="bi">📋 اختياري MC: <b>49</b></div>
+<div class="bi">✅ صح/خطأ TF: <b>225</b></div>
+<div class="bi">🔢 المجموع: <b>274</b></div>
+</div>
+<div class="ctrl">
+<button class="btn b1" onclick="sAll()">🔀 خلط عشوائي</button>
+<button class="btn b2" onclick="rAll()">🔄 إعادة</button>
+<button class="btn b3" onclick="shRes()">📊 النتيجة</button>
+<button class="btn b4" onclick="revAll()">👁 كشف الإجابات</button>
+</div>
+<div class="tabs">
+<button class="tab on" onclick="fTab('all',this)">الكل (274)</button>
+<button class="tab" onclick="fTab('mc',this)">MC (49)</button>
+<button class="tab" onclick="fTab('tf',this)">TF (225)</button>
+<button class="tab" onclick="fTab('wrong',this)">الأخطاء</button>
+<button class="tab" onclick="fTab('un',this)">غير مجاب</button>
+</div>
+<main id="ma"></main>
+<div id="ss">
+<div class="sr"><span id="sp">0%</span><small>النتيجة</small></div>
+<div class="si">
+إجمالي: <b id="sc1">274</b><br>
+✅ صحيحة: <b id="sc2" style="color:#1b5e20">0</b><br>
+❌ خاطئة: <b id="sc3" style="color:#b71c1c">0</b><br>
+⏭ تجاوز: <b id="sc4" style="color:#e65100">0</b><br>
+⬜ غير مجاب: <b id="sc5">0</b>
+</div><br>
+<button class="btn b1" onclick="bk()">← العودة</button>
+&nbsp;<button class="btn b2" onclick="rAll()">🔄 إعادة</button>
+</div>
+<button id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+var MQ=[{id:'mc11',type:'mc',text:'In the castle-and-moat model, what is the "moat"?',opts:[{t:'The perimeter defenses and security measures',c:true},{t:'The internal network containing sensitive resources',c:false},{t:'The external network',c:false},{t:'The central security control system',c:false}],exp:'الخندق (moat) يمثّل الدفاعات المحيطية وإجراءات الأمن الخارجية.'},
+{id:'mc12',type:'mc',text:'What is the main limitation of the castle-and-moat security model?',opts:[{t:'Lack of perimeter defenses',c:false},{t:'Overemphasis on internal security',c:false},{t:'Inadequate access control mechanisms',c:false},{t:'Lack of centralized security control',c:true}],exp:'يفترض أن كل شيء داخل الشبكة آمن، مما يؤدي إلى غياب التحكم المركزي.'},
+{id:'mc13',type:'mc',text:'Which security model assumes that internal network traffic is trusted by default?',opts:[{t:'Castle-and-moat model',c:true},{t:'Zero Trust model',c:false},{t:'Bell-Lapadula model',c:false},{t:'Biba Integrity model',c:false}],exp:'نموذج القلعة والخندق يفترض أن حركة المرور الداخلية موثوقة.'},
+{id:'mc14',type:'mc',text:'What is the fundamental principle of the Zero Trust network model?',opts:[{t:'Trusting all network traffic by default',c:false},{t:'Trusting internal network traffic only',c:false},{t:'Never trusting any network traffic by default',c:true},{t:'Trusting external network traffic only',c:false}],exp:'لا ثقة افتراضية بأي حركة شبكة — التحقق دائماً.'},
+{id:'mc15',type:'mc',text:'What is the main goal of the Zero Trust network model?',opts:[{t:'To establish a strong perimeter defense',c:false},{t:'To protect internal network resources from external threats',c:false},{t:'To ensure all network traffic is authenticated and authorized',c:true},{t:'To eliminate the need for access control measures',c:false}],exp:'ضمان مصادقة وتفويض جميع حركات المرور.'},
+{id:'mc16',type:'mc',text:'In the Zero Trust network model, what does "always verify" mean?',opts:[{t:'Continuously monitoring network traffic for security threats',c:false},{t:'Verifying the identity and authorization of all users and devices',c:true},{t:'Encrypting all network traffic',c:false},{t:'Restricting access based on user roles',c:false}],exp:'التحقق من هوية وصلاحيات جميع المستخدمين والأجهزة دائماً.'},
+{id:'mc17',type:'mc',text:'Which security model assumes that all network traffic is untrusted and must be verified?',opts:[{t:'Zero Trust model',c:true},{t:'Castle-and-moat model',c:false},{t:'MAC model',c:false},{t:'DAC model',c:false}],exp:'Zero Trust يفترض أن جميع حركات الشبكة غير موثوقة.'},
+{id:'mc18',type:'mc',text:'What is the main advantage of the Zero Trust network model?',opts:[{t:'Simplifies access control management',c:false},{t:'Provides strong perimeter defenses',c:false},{t:'Minimizes the risk of unauthorized access',c:true},{t:'Eliminates the need for authentication',c:false}],exp:'تقليل مخاطر الوصول غير المصرح به من خلال التحقق المستمر.'},
+{id:'mc19',type:'mc',text:'Which principle emphasizes continuous monitoring and analysis of network traffic?',opts:[{t:'Least privilege',c:false},{t:'Assume breach',c:true},{t:'Never trust always verify',c:false},{t:'Defense in depth',c:false}],exp:'مبدأ Assume breach يؤكد ضرورة المراقبة المستمرة.'},
+{id:'mc20',type:'mc',text:'Which principle focuses on granting users only the necessary access permissions?',opts:[{t:'Least privilege',c:true},{t:'Assume breach',c:false},{t:'Never trust always verify',c:false},{t:'Defense in depth',c:false}],exp:'مبدأ Least privilege: الحد الأدنى من الأذونات.'},
+{id:'mc21',type:'mc',text:'Which principle assumes that a security breach has already occurred or will occur?',opts:[{t:'Least privilege',c:false},{t:'Assume breach',c:true},{t:'Never trust always verify',c:false},{t:'Defense in depth',c:false}],exp:'Assume breach: افتراض أن الاختراق قد حدث أو سيحدث.'},
+{id:'mc22',type:'mc',text:'Which principle emphasizes multiple layers of security controls?',opts:[{t:'Least privilege',c:false},{t:'Assume breach',c:false},{t:'Never trust always verify',c:false},{t:'Defense in depth',c:true}],exp:'Defense in depth: طبقات متعددة من ضوابط الأمن.'},
+{id:'mc23',type:'mc',text:'Which principle requires authentication for all network traffic regardless of source?',opts:[{t:'Least privilege',c:false},{t:'Assume breach',c:false},{t:'Never trust always verify',c:true},{t:'Defense in depth',c:false}],exp:'Never trust, always verify: مصادقة لجميع حركات الشبكة.'},
+{id:'mc24',type:'mc',text:'What is the principle of "least privilege" in access control?',opts:[{t:'Granting users the highest level of privileges',c:false},{t:'Granting users only the privileges necessary to perform their tasks',c:true},{t:'Granting users privileges based on seniority',c:false},{t:'Granting users privileges based on their job title',c:false}],exp:'منح المستخدم فقط الصلاحيات التي يحتاجها.'},
+{id:'mc25',type:'mc',text:'What is authentication in access control?',opts:[{t:'The process of granting or denying access',c:false},{t:'The process of identifying and verifying the identity of a user',c:true},{t:'The process of encrypting data',c:false},{t:'The process of monitoring user activities',c:false}],exp:'المصادقة: التعرف على هوية المستخدم والتحقق منها.'},
+{id:'mc26',type:'mc',text:'What is authorization in access control?',opts:[{t:'The process of identifying and verifying identity',c:false},{t:'The process of granting or denying access to resources',c:true},{t:'The process of encrypting data',c:false},{t:'The process of monitoring user activities',c:false}],exp:'التفويض: منح أو رفض الوصول إلى الموارد.'},
+{id:'mc27',type:'mc',text:'What is accountability in access control?',opts:[{t:'The process of identifying and verifying identity',c:false},{t:'The process of granting or denying access',c:false},{t:'The process of encrypting data',c:false},{t:'The process of tracking and recording user actions',c:true}],exp:'المساءلة: تتبع وتسجيل إجراءات المستخدمين.'},
+{id:'mc28',type:'mc',text:'What is a subject in access control?',opts:[{t:'A person or entity requesting access to a resource',c:true},{t:'The system that grants or denies access',c:false},{t:'The resource or object being protected',c:false},{t:'The process of verifying identity',c:false}],exp:'الموضوع (Subject): الشخص أو الكيان الذي يطلب الوصول.'},
+{id:'mc29',type:'mc',text:'Which access control model is based on "need-to-know"?',opts:[{t:'Mandatory Access Control (MAC)',c:true},{t:'Discretionary Access Control (DAC)',c:false},{t:'Role-Based Access Control (RBAC)',c:false},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'نموذج MAC يعتمد على مبدأ الحاجة إلى المعرفة.'},
+{id:'mc30',type:'mc',text:'Which model uses security labels and clearances to enforce access restrictions?',opts:[{t:'Mandatory Access Control (MAC)',c:true},{t:'Discretionary Access Control (DAC)',c:false},{t:'Role-Based Access Control (RBAC)',c:false},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'MAC يستخدم تسميات أمنية ومستويات تصريح.'},
+{id:'mc31',type:'mc',text:'Which model allows data flow from higher to lower security levels only?',opts:[{t:'Mandatory Access Control (MAC)',c:true},{t:'Discretionary Access Control (DAC)',c:false},{t:'Role-Based Access Control (RBAC)',c:false},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'Bell-LaPadula: تدفق من الأعلى للأسفل فقط (سرية).'},
+{id:'mc32',type:'mc',text:'Which model prevents lower-level subjects from modifying higher-level objects?',opts:[{t:'Mandatory Access Control (MAC)',c:true},{t:'Discretionary Access Control (DAC)',c:false},{t:'Role-Based Access Control (RBAC)',c:false},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'Biba: يمنع المستوى الأدنى من تعديل الأعلى (نزاهة).'},
+{id:'mc33',type:'mc',text:'Which model allows owners to determine access permissions for their resources?',opts:[{t:'Mandatory Access Control (MAC)',c:false},{t:'Discretionary Access Control (DAC)',c:true},{t:'Role-Based Access Control (RBAC)',c:false},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'DAC: أصحاب الموارد يحددون الأذونات.'},
+{id:'mc34',type:'mc',text:'The Bell-Lapadula Model (BLM) enforces which security property?',opts:[{t:'Confidentiality',c:true},{t:'Integrity',c:false},{t:'Availability',c:false},{t:'Authenticity',c:false}],exp:'Bell-LaPadula يطبّق السرية (no read-up, no write-down).'},
+{id:'mc35',type:'mc',text:'The Bell-Lapadula Model uses which two security levels?',opts:[{t:'Public and Private',c:false},{t:'Top Secret and Secret',c:false},{t:'Unclassified and Classified',c:false},{t:'High and Low',c:true}],exp:'يصنف إلى High و Low.'},
+{id:'mc36',type:'mc',text:'Under BLM, can a lower-level subject read information at a higher level?',opts:[{t:'Yes',c:false},{t:'No',c:true}],exp:'لا. قاعدة no read-up في Bell-LaPadula.'},
+{id:'mc37',type:'mc',text:'Under BLM, can a higher-level subject write information to a lower level?',opts:[{t:'Yes',c:false},{t:'No',c:true}],exp:'لا. قاعدة no write-down في Bell-LaPadula.'},
+{id:'mc38',type:'mc',text:'The Bell-Lapadula Model is primarily used in which environments?',opts:[{t:'Military and government',c:true},{t:'Corporate and business',c:false},{t:'Educational and research',c:false},{t:'Healthcare and medical',c:false}],exp:'يُستخدم في البيئات العسكرية والحكومية.'},
+{id:'mc39',type:'mc',text:'The Biba Integrity Model focuses on which security property?',opts:[{t:'Confidentiality',c:false},{t:'Integrity',c:true},{t:'Availability',c:false},{t:'Authenticity',c:false}],exp:'Biba يركز على النزاهة (Integrity).'},
+{id:'mc40',type:'mc',text:'The Biba Integrity Model uses which two security levels?',opts:[{t:'Public and Private',c:false},{t:'Top Secret and Secret',c:false},{t:'Unclassified and Classified',c:false},{t:'High and Low',c:true}],exp:'يصنف إلى High و Low من حيث النزاهة.'},
+{id:'mc41',type:'mc',text:'Under Biba, can a lower-level subject modify information at a higher level?',opts:[{t:'Yes',c:false},{t:'No',c:true}],exp:'لا. قاعدة no write-up في Biba.'},
+{id:'mc42',type:'mc',text:'Under Biba, can a higher-level subject modify information at a lower level?',opts:[{t:'Yes',c:false},{t:'No',c:true}],exp:'لا. قاعدة no write-down في Biba.'},
+{id:'mc43',type:'mc',text:'The Biba Integrity Model is primarily used in which environments?',opts:[{t:'Military and government',c:false},{t:'Corporate and business',c:true},{t:'Educational and research',c:false},{t:'Healthcare and medical',c:false}],exp:'يُستخدم في البيئات التجارية والشركات.'},
+{id:'mc44',type:'mc',text:'What is an access control matrix?',opts:[{t:'A graphical representation of access control models',c:false},{t:'A table that specifies access rights for subjects and objects',c:true},{t:'A mathematical formula',c:false},{t:'A diagram of access control decisions',c:false}],exp:'جدول يحدد حقوق الوصول لكل subject على كل object.'},
+{id:'mc45',type:'mc',text:'In an access control matrix, what does "R" indicate?',opts:[{t:'Read access',c:true},{t:'Write access',c:false},{t:'Execute access',c:false},{t:'No access',c:false}],exp:'R = صلاحية القراءة (Read).'},
+{id:'mc46',type:'mc',text:'In an access control matrix, what does "W" indicate?',opts:[{t:'Read access',c:false},{t:'Write access',c:true},{t:'Execute access',c:false},{t:'No access',c:false}],exp:'W = صلاحية الكتابة (Write).'},
+{id:'mc47',type:'mc',text:'In an access control matrix, what does "X" indicate?',opts:[{t:'Read access',c:false},{t:'Write access',c:false},{t:'Execute access',c:true},{t:'No access',c:false}],exp:'X = صلاحية التنفيذ (Execute).'},
+{id:'mc48',type:'mc',text:'In an access control matrix, what does "-" indicate?',opts:[{t:'Read access',c:false},{t:'Write access',c:false},{t:'Execute access',c:false},{t:'No access',c:true}],exp:'- = لا توجد صلاحية (No access).'},
+{id:'mc49',type:'mc',text:'Which model is most commonly associated with user roles and permissions?',opts:[{t:'Mandatory Access Control (MAC)',c:false},{t:'Discretionary Access Control (DAC)',c:false},{t:'Role-Based Access Control (RBAC)',c:true},{t:'Attribute-Based Access Control (ABAC)',c:false}],exp:'RBAC الأكثر ارتباطاً بالأدوار والأذونات.'},
+{id:'mc50',type:'mc',text:'In RBAC, how are permissions assigned?',opts:[{t:'Based on security labels',c:false},{t:'Based on need-to-know',c:false},{t:'Based on user roles and responsibilities',c:true},{t:'Based on authentication credentials',c:false}],exp:'تُعيَّن بناءً على الأدوار والمسؤوليات الوظيفية.'},
+{id:'mc51',type:'mc',text:'In RBAC, what is a role?',opts:[{t:"A specific user's authorization level",c:false},{t:'A set of permissions assigned to a user',c:false},{t:'A group of users with similar job functions',c:true},{t:'A security label',c:false}],exp:'مجموعة مستخدمين ذوي وظائف متشابهة.'},
+{id:'mc52',type:'mc',text:'In RBAC, what is the relationship between users and roles?',opts:[{t:'Each user can have multiple roles',c:true},{t:'Each user can have only one role',c:false},{t:'Each role can have multiple users',c:false},{t:'Each role can have only one user',c:false}],exp:'مستخدم واحد يمكنه امتلاك أدوار متعددة.'},
+{id:'mc53',type:'mc',text:'In RBAC, what is the benefit of using roles?',opts:[{t:'Simplifies access control management',c:true},{t:'Provides stronger encryption',c:false},{t:'Enables fine-grained control',c:false},{t:'Ensures integrity and confidentiality',c:false}],exp:'تبسيط إدارة التحكم بالوصول.'},
+{id:'mc54',type:'mc',text:'Which model relies on the owner of a resource to determine access permissions?',opts:[{t:'MAC',c:false},{t:'DAC',c:true},{t:'RBAC',c:false},{t:'ABAC',c:false}],exp:'DAC يعتمد على مالك المورد لتحديد الأذونات.'},
+{id:'mc55',type:'mc',text:'In DAC, who has ultimate authority over access decisions?',opts:[{t:'System administrators',c:false},{t:'Security officers',c:false},{t:'Resource owners',c:true},{t:'Auditors',c:false}],exp:'أصحاب الموارد لديهم السلطة العليا في DAC.'},
+{id:'mc56',type:'mc',text:'In DAC, how are access permissions typically specified?',opts:[{t:'Using security labels',c:false},{t:'Using user roles',c:false},{t:'Using access control lists (ACLs)',c:true},{t:'Using attribute-based policies',c:false}],exp:'تُحدَّد بقوائم التحكم بالوصول ACLs.'},
+{id:'mc57',type:'mc',text:'In DAC, what is an access control list (ACL)?',opts:[{t:'A list of users and their roles',c:false},{t:'A list of permissions for a user',c:false},{t:'A list of resources and security labels',c:false},{t:'A list of users and their authorized access rights to a resource',c:true}],exp:'قائمة تحتوي المستخدمين وحقوق وصولهم لمورد معين.'},
+{id:'mc58',type:'mc',text:'In DAC, who can modify access control lists (ACLs)?',opts:[{t:'Only system administrators',c:false},{t:'Only resource owners',c:false},{t:'Both system administrators and resource owners',c:true},{t:'Neither',c:false}],exp:'كل من مسؤولي النظام وأصحاب الموارد.'},
+{id:'mc59',type:'mc',text:'What is the main characteristic of the castle-and-moat security model?',opts:[{t:'A centralized security control system',c:false},{t:'A distributed network architecture',c:false},{t:'Strong perimeter defenses with a trusted internal network',c:true},{t:'Weak perimeter defenses',c:false}],exp:'دفاعات محيطية قوية مع شبكة داخلية موثوقة.'}];
+var TT=[{n:'Parameter Tampering',items:[{t:'Parameter tampering involves modifying input parameters in a web application to gain unauthorized access or manipulate data.',a:true,exp:'صحيح. تعديل قيم مدخلات التطبيق للوصول غير المصرح أو التلاعب بالبيانات.'},{t:'Parameter tampering attacks can only be carried out on web applications that use HTTP GET requests.',a:false,exp:'خطأ. يمكن تنفيذها على GET وPOST وغيرها.'},{t:'Implementing server-side input validation and encryption can help mitigate parameter tampering attacks.',a:true,exp:'صحيح. التحقق من المدخلات والتشفير يساعدان في التخفيف.'},{t:'Parameter tampering attacks can only modify visible parameters and not hidden or encrypted data.',a:false,exp:'خطأ. يمكن تعديل المرئية والمخفية والمشفرة.'},{t:'Parameter tampering attacks require physical access to the web server.',a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'Directory Traversal',items:[{t:'Directory traversal attacks involve accessing files and directories outside the intended scope of a web application.',a:true,exp:'صحيح. الوصول إلى ملفات خارج نطاق التطبيق.'},{t:'Directory traversal attacks can only be carried out on Unix-based systems.',a:false,exp:'خطأ. تعمل على Unix وWindows.'},{t:'Implementing proper input validation and access controls can help prevent directory traversal attacks.',a:true,exp:'صحيح. التحقق من المدخلات وضوابط الوصول تمنعها.'},{t:'Directory traversal attacks can only read files and cannot modify or delete them.',a:false,exp:'خطأ. يمكنها قراءة وتعديل وحذف الملفات.'},{t:'Directory traversal attacks require physical access to the targeted server.',a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'CSRF Attack',items:[{t:"A CSRF attack involves tricking a user's browser into making an unintended request to a target website.",a:true,exp:'صحيح. يخدع المتصفح لإرسال طلب غير مقصود.'},{t:'CSRF attacks can only be executed by exploiting vulnerabilities in server-side application code.',a:false,exp:'خطأ. تستغل ثقة الموقع بالمتصفح.'},{t:'Implementing anti-CSRF tokens and validating the origin of requests can help prevent CSRF attacks.',a:true,exp:'صحيح. رموز CSRF المضادة والتحقق من المصدر تمنعها.'},{t:'CSRF attacks can only modify data on the targeted website and cannot steal information.',a:false,exp:'خطأ. يمكنها سرقة البيانات.'},{t:"CSRF attacks require physical proximity to the targeted user's device.",a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'Application-level DoS Attack',items:[{t:'An application-level DoS attack aims to overwhelm a specific functionality of a web application.',a:true,exp:'صحيح. يستهدف وظيفة معينة ليجعلها غير متاحة.'},{t:'Application-level DoS attacks can only be carried out using botnets.',a:false,exp:'خطأ. يمكن تنفيذها بجهاز واحد.'},{t:'Implementing rate limiting and traffic filtering can help mitigate application-level DoS attacks.',a:true,exp:'صحيح. تحديد معدل الطلبات وتصفية المرور يخففان.'},{t:'Application-level DoS attacks are always easily detectable and preventable.',a:false,exp:'خطأ. يمكن أن تكون صعبة الاكتشاف.'},{t:'Application-level DoS attacks can only target individual users.',a:false,exp:'خطأ. يمكنها إيقاف التطبيق للجميع.'}]},
+{n:'Session Hijacking Attack',items:[{t:"Session hijacking involves stealing a user's session to gain unauthorized access.",a:true,exp:'صحيح. سرقة رمز جلسة المستخدم لانتحال هويته.'},{t:'Session hijacking attacks can only occur on websites that do not use HTTPS.',a:false,exp:'خطأ. يمكن حدوثه على HTTPS أيضاً.'},{t:'Implementing secure session management can help prevent session hijacking.',a:true,exp:'صحيح. إدارة الجلسات الآمنة ورموز الجلسة تمنعه.'},{t:'Session hijacking attacks can only access session data and cannot modify it.',a:false,exp:'خطأ. يمكن للمهاجم تعديل وحذف بيانات الجلسة.'},{t:"Session hijacking attacks require physical access to the user's device.",a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'DDoS Attack',items:[{t:'A DDoS attack involves flooding a target with traffic from multiple sources.',a:true,exp:'صحيح. يغرق النظام بحركة مرور ضخمة من مصادر متعددة.'},{t:'DDoS attacks can only be carried out using botnets.',a:false,exp:'خطأ. يمكن استخدام حواسيب متطوعة أيضاً.'},{t:'Implementing traffic filtering and rate limiting can help mitigate DDoS attacks.',a:true,exp:'صحيح. تصفية حركة المرور وتحديد معدلها يساعدان.'},{t:'DDoS attacks are primarily motivated by gaining unauthorized access to sensitive information.',a:false,exp:'خطأ. الدافع الرئيسي هو تعطيل الخدمة.'},{t:'DDoS attacks target specific individuals rather than entire networks.',a:false,exp:'خطأ. تستهدف شبكات وخوادم بأكملها.'}]},
+{n:'Malware Attack',items:[{t:'A malware attack involves the installation and execution of malicious software.',a:true,exp:'صحيح. تثبيت وتشغيل برامج ضارة على النظام.'},{t:'Malware attacks can only occur through email attachments.',a:false,exp:'خطأ. تنتشر عبر وسائط خارجية وثغرات البرامج أيضاً.'},{t:'Implementing antivirus software and regular updates can help protect against malware.',a:true,exp:'صحيح. مكافحة الفيروسات والتحديثات المنتظمة أساسية.'},{t:'Malware attacks are always easily detectable and preventable.',a:false,exp:'خطأ. بعضها متطور وصعب الاكتشاف.'},{t:'Malware attacks are primarily motivated by causing disruption rather than financial gain.',a:false,exp:'خطأ. كثير منها دوافعها مالية.'}]},
+{n:'Advanced Persistent Threats (APTs)',items:[{t:'APTs are sophisticated and targeted cyber attacks conducted over an extended period.',a:true,exp:'صحيح. هجمات متطورة وموجهة تُنفَّذ لفترة طويلة.'},{t:'APTs primarily rely on common and easily detectable attack vectors.',a:false,exp:'خطأ. تعتمد على تقنيات متقدمة وصعبة الاكتشاف.'},{t:'Multi-layered security and continuous monitoring can help detect APTs.',a:true,exp:'صحيح. الأمن متعدد الطبقات والمراقبة المستمرة تساعد.'},{t:'APTs are typically carried out by individual hackers.',a:false,exp:'خطأ. تقف وراءها مجموعات منظمة أو دول.'},{t:'APTs are primarily motivated by financial gain rather than espionage.',a:false,exp:'خطأ. الدافع غالباً التجسس.'}]},
+{n:'SQL Injection Attack',items:[{t:"A SQL injection attack involves injecting malicious SQL code into a web application's database.",a:true,exp:'صحيح. حقن كود SQL خبيث لاستغلال قاعدة البيانات.'},{t:'SQL injection attacks can only target MySQL databases.',a:false,exp:'خطأ. يستهدف أي قاعدة بيانات علائقية.'},{t:'Input validation and parameterized queries can help prevent SQL injection.',a:true,exp:'صحيح. التحقق من المدخلات والاستعلامات المحددة تمنعه.'},{t:'SQL injection attacks can only retrieve data and cannot modify or delete it.',a:false,exp:'خطأ. يمكن استرجاع وتعديل وحذف البيانات.'},{t:'SQL injection attacks require physical access to the web server.',a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'XSS Attacks',items:[{t:'XSS attacks involve injecting malicious scripts into web pages viewed by other users.',a:true,exp:'صحيح. حقن نصوص برمجية خبيثة في صفحات الويب.'},{t:'XSS attacks can only be carried out on web applications that use JavaScript.',a:false,exp:'خطأ. يمكن استخدام لغات أخرى.'},{t:'Output encoding and input validation can help prevent XSS attacks.',a:true,exp:'صحيح. ترميز المخرجات والتحقق من المدخلات يمنعان XSS.'},{t:'XSS attacks can only steal cookies and cannot perform other malicious actions.',a:false,exp:'خطأ. يمكن سرقة الكوكيز وإعادة التوجيه وأكثر.'},{t:'XSS attacks require physical proximity to targeted users.',a:false,exp:'خطأ. تُنفَّذ عن بُعد.'}]},
+{n:'ARP Poisoning Attack',items:[{t:'ARP poisoning manipulates ARP messages to associate a legitimate IP with a different MAC address.',a:true,exp:'صحيح. يتلاعب برسائل ARP لربط IP مشروع بـ MAC مزيف.'},{t:'ARP poisoning attacks can only be carried out on wired networks.',a:false,exp:'خطأ. يمكن تنفيذه سلكياً ولاسلكياً.'},{t:'ARP spoofing detection mechanisms can help mitigate ARP poisoning.',a:true,exp:'صحيح. آليات كشف انتحال ARP تساعد.'},{t:'ARP poisoning can only intercept traffic and cannot modify or inject data.',a:false,exp:'خطأ. يمكن اعتراض وتعديل وحقن البيانات.'},{t:'ARP poisoning attacks require physical access to the network infrastructure.',a:false,exp:'خطأ. يكفي الوجود على نفس الشبكة.'}]},
+{n:'DHCP Starvation Attack',items:[{t:'A DHCP starvation attack overwhelms a DHCP server with lease requests, depleting IP addresses.',a:true,exp:'صحيح. يُغرق الخادم بطلبات كثيرة لاستنفاد عناوين IP.'},{t:'DHCP starvation attacks exploit vulnerabilities to gain unauthorized access.',a:false,exp:'خطأ. الهدف إيقاف خدمة DHCP.'},{t:'DHCP snooping can help prevent DHCP starvation attacks.',a:true,exp:'صحيح. تحسس DHCP يراقب ويمنع الطلبات غير المشروعة.'},{t:'DHCP starvation attacks can only be carried out by attackers within the local network.',a:false,exp:'خطأ. ليست مقتصرة على الشبكة المحلية دائماً.'},{t:'DHCP starvation attacks result in immediate disruption of network services.',a:false,exp:'خطأ. قد يستغرق وقتاً لاستنفاد عناوين IP.'}]},
+{n:'DHCP Spoofing Attack',items:[{t:'A DHCP spoofing attack impersonates a legitimate DHCP server to distribute false IP configuration.',a:true,exp:'صحيح. التنكر كخادم DHCP شرعي لتوزيع إعدادات خاطئة.'},{t:'DHCP spoofing attacks can only be carried out on wired networks.',a:false,exp:'خطأ. سلكياً ولاسلكياً.'},{t:'DHCP snooping can help prevent DHCP spoofing attacks.',a:true,exp:'صحيح. يمنع خوادم DHCP غير المصرح بها.'},{t:'DHCP spoofing attacks allow attackers to gain unauthorized access to network resources.',a:true,exp:'صحيح. يمكن توجيه المرور عبر جهاز المهاجم.'},{t:'DHCP spoofing attacks are easily detectable by network administrators.',a:false,exp:'خطأ. صعب الاكتشاف بدون أدوات متخصصة.'}]},
+{n:'MAC Spoofing Attack',items:[{t:'MAC spoofing involves forging the MAC address of a network device to impersonate another device.',a:true,exp:'صحيح. تزوير عنوان MAC لانتحال هوية جهاز آخر.'},{t:'MAC spoofing attacks can only be carried out on wired networks.',a:false,exp:'خطأ. سلكياً ولاسلكياً.'},{t:'Port security features like MAC address filtering can help mitigate MAC spoofing.',a:true,exp:'صحيح. أمان المنفذ وتصفية MAC تساعد.'},{t:'MAC spoofing attacks allow attackers to intercept and manipulate network traffic.',a:true,exp:'صحيح. يمكن اعتراض المرور والتلاعب به.'},{t:'MAC spoofing attacks require physical access to the network infrastructure.',a:false,exp:'خطأ. يمكن تنفيذه عبر البرمجيات.'}]},
+{n:'Network-Based DoS Attack',items:[{t:'A network-based DoS attack aims to disrupt or disable network services.',a:true,exp:'صحيح. يهدف إلى تعطيل خدمات وموارد الشبكة.'},{t:'Network-based DoS attacks can only be carried out by flooding with traffic.',a:false,exp:'خطأ. يمكن بطرق أخرى كاستنفاد الموارد.'},{t:'Rate limiting and traffic filtering can help mitigate network-based DoS attacks.',a:true,exp:'صحيح. تحديد معدل الطلبات وتصفية المرور يخففان.'},{t:'Network-based DoS attacks are always easily detectable and preventable.',a:false,exp:'خطأ. بعضها صعب الاكتشاف.'},{t:'Network-based DoS attacks can only target individual devices.',a:false,exp:'خطأ. يمكنها استهداف شبكات بأكملها.'}]},
+{n:'Network Sniffing Attack',items:[{t:'A network sniffing attack involves capturing and analyzing network traffic.',a:true,exp:'صحيح. يلتقط ويحلل حركة المرور لجمع المعلومات.'},{t:'Network sniffing is only effective on wired networks.',a:false,exp:'خطأ. فعّال سلكياً ولاسلكياً.'},{t:'Encryption can protect against network sniffing by making data unreadable.',a:true,exp:'صحيح. التشفير يجعل البيانات غير قابلة للقراءة.'},{t:'Network sniffing attacks require physical access to the network infrastructure.',a:false,exp:'خطأ. يمكن التنصت عن بُعد.'},{t:'Network sniffing attacks are easily detectable by security systems.',a:false,exp:'خطأ. التنصت السلبي صعب الاكتشاف.'}]},
+{n:'Man-in-the-Middle Attack',items:[{t:'In a MitM attack, an attacker intercepts and alters communication between two parties.',a:true,exp:'صحيح. يعترض ويعدّل الاتصال دون علم الطرفين.'},{t:'Man-in-the-middle attacks are only possible on unencrypted networks.',a:false,exp:'خطأ. يمكن تنفيذه على شبكات مشفرة أيضاً.'},{t:'SSL/TLS encryption can protect against man-in-the-middle attacks.',a:true,exp:'صحيح. تشفير SSL/TLS يحمي منه.'},{t:'Man-in-the-middle attacks can be detected by analyzing network traffic for unusual behavior.',a:true,exp:'صحيح. يمكن اكتشافها بتحليل حركة الشبكة.'},{t:'Man-in-the-middle attacks are limited to wired networks.',a:false,exp:'خطأ. شائعة على الشبكات اللاسلكية.'}]},
+{n:'Password Attack',items:[{t:'A password attack involves attempting to guess or crack passwords.',a:true,exp:'صحيح. تحاول تخمين أو كسر كلمات المرور.'},{t:'Brute force and dictionary attacks are common types of password attacks.',a:true,exp:'صحيح. القوة الغاشمة وقوائم الكلمات أشيع الأنواع.'},{t:'Strong passwords and multi-factor authentication can protect against password attacks.',a:true,exp:'صحيح. كلمات المرور القوية و MFA تحمي.'},{t:'Password attacks are only relevant for individual user accounts.',a:false,exp:'خطأ. تستهدف المستخدمين والأنظمة والتطبيقات.'},{t:'Password attacks can only be carried out by highly skilled hackers.',a:false,exp:'خطأ. هناك أدوات جاهزة لأي شخص.'}]},
+{n:'Privilege Escalation Attack',items:[{t:'A privilege escalation attack aims to gain higher access than originally granted.',a:true,exp:'صحيح. الحصول على مستويات وصول أعلى مما مُنح.'},{t:'Privilege escalation attacks are only possible on operating systems.',a:false,exp:'خطأ. يمكن على التطبيقات والخدمات أيضاً.'},{t:'Regular patching and updates can help prevent privilege escalation.',a:true,exp:'صحيح. التصحيحات والتحديثات تسد الثغرات.'},{t:'Privilege escalation attacks are always detectable by intrusion detection systems.',a:false,exp:'خطأ. بعضها يتجاوز أنظمة الكشف.'},{t:'Privilege escalation attacks are only relevant for accounts with administrative privileges.',a:false,exp:'خطأ. أي حساب يمكن أن يكون نقطة انطلاق.'}]},
+{n:'DNS Poisoning Attack',items:[{t:'In DNS poisoning, an attacker manipulates DNS records to redirect users to malicious websites.',a:true,exp:'صحيح. يتلاعب بسجلات DNS لتوجيه المستخدمين لمواقع ضارة.'},{t:'DNS poisoning attacks can only occur on local networks.',a:false,exp:'خطأ. يمكن أن تحدث على الإنترنت.'},{t:'Implementing DNSSEC can help prevent DNS poisoning attacks.',a:true,exp:'صحيح. DNSSEC تُضيف توقيعات رقمية لسجلات DNS.'},{t:'DNS poisoning attacks are easily detectable by network administrators.',a:false,exp:'خطأ. صعبة الاكتشاف بدون مراقبة متخصصة.'},{t:'DNS poisoning attacks can only affect websites.',a:false,exp:'خطأ. تؤثر على أي خدمة تعتمد DNS.'}]},
+{n:'Social Engineering Attacks',items:[{t:'Social engineering attacks exploit human psychology to gain unauthorized access.',a:true,exp:'صحيح. تستغل علم النفس البشري للوصول غير المصرح.'},{t:'Social engineering attacks are always carried out through technical means.',a:false,exp:'خطأ. تعتمد على التفاعل البشري.'},{t:'Phishing is an example of a social engineering attack.',a:true,exp:'صحيح. التصيد من أشهر أمثلة الهندسة الاجتماعية.'},{t:'Social engineering attacks are only effective against individuals.',a:false,exp:'خطأ. فعّالة ضد الأفراد والمنظمات.'},{t:'Employee training can help mitigate social engineering risks.',a:true,exp:'صحيح. تدريب الموظفين يقلل المخاطر.'}]},
+{n:'Phishing Attacks',items:[{t:'Phishing attacks use deceptive emails or websites to trick individuals into revealing sensitive information.',a:true,exp:'صحيح. تستخدم رسائل أو مواقع مزيفة لخداع الأفراد.'},{t:'Phishing attacks are only targeted at individuals.',a:false,exp:'خطأ. تستهدف الأفراد والمنظمات.'},{t:'Two-factor authentication (2FA) can protect against phishing attacks.',a:true,exp:'صحيح. المصادقة ثنائية العوامل تُضيف طبقة حماية.'},{t:'Phishing attacks are always easy to detect and prevent with spam filters.',a:false,exp:'خطأ. الهجمات المتطورة تتجاوز المرشحات.'},{t:'Phishing attacks are not a prevalent threat today.',a:false,exp:'خطأ. من أكثر التهديدات شيوعاً.'}]},
+{n:'Malware',items:[{t:'Malware refers to software specifically designed to cause harm to computer systems.',a:true,exp:'صحيح. مصممة للإضرار بالأنظمة.'},{t:'Malware is always distributed through email attachments.',a:false,exp:'خطأ. تنتشر عبر وسائط وثغرات أيضاً.'},{t:'Viruses, worms, and ransomware are examples of malware.',a:true,exp:'صحيح. الفيروسات والديدان وبرامج الفدية أمثلة.'},{t:'Malware infections can occur through software vulnerabilities or social engineering.',a:true,exp:'صحيح. يمكن الإصابة عبر ثغرات البرامج والهندسة الاجتماعية.'},{t:'Malware attacks are only targeted at individuals.',a:false,exp:'خطأ. تستهدف الأفراد والمنظمات.'}]},
+{n:'DoS Attacks',items:[{t:'DoS attacks aim to disrupt or limit access to network resources.',a:true,exp:'صحيح. تهدف إلى تعطيل أو تقييد الوصول.'},{t:'DoS attacks only target network infrastructure.',a:false,exp:'خطأ. يمكن استهداف التطبيقات والخدمات.'},{t:'DDoS attacks involve multiple compromised systems attacking a target simultaneously.',a:true,exp:'صحيح. أنظمة متعددة تهاجم هدفاً واحداً في آنٍ واحد.'},{t:'DoS attacks are always easily detectable and mitigatable.',a:false,exp:'خطأ. بعضها صعب الاكتشاف.'},{t:'DoS attacks are primarily motivated by financial gain.',a:false,exp:'خطأ. دوافعها متنوعة: تعطيل وتخريب وانتقام.'}]},
+{n:'IDS and IPS',items:[{t:'IDS and IPS are security systems designed to detect and prevent unauthorized access.',a:true,exp:'صحيح. مصممة لاكتشاف ومنع الوصول غير المصرح.'},{t:'IDS and IPS are the same thing and can be used interchangeably.',a:false,exp:'خطأ. IDS يكتشف وينبّه، IPS يكتشف ويمنع تلقائياً.'},{t:'IDS and IPS can monitor network traffic and detect potential intrusions.',a:true,exp:'صحيح. كلاهما يراقب ويكتشف التسلل.'},{t:'IDS and IPS can actively block unauthorized access attempts in real-time.',a:true,exp:'صحيح. خاصةً IPS يمكنه الحجب النشط.'},{t:'IDS and IPS are not effective in detecting insider threats.',a:false,exp:'خطأ. يمكنهما اكتشاف التهديدات الداخلية.'}]},
+{n:'Motives behind Cyber Attacks',items:[{t:'Financial gain is a common motive behind cyber attacks.',a:true,exp:'صحيح. الربح المالي من أشيع الدوافع.'},{t:'Curiosity and exploration are never motives behind cyber attacks.',a:false,exp:'خطأ. الفضول دافع حقيقي لبعض المهاجمين.'},{t:'Hacktivism motivated by political or social causes can be a motive.',a:true,exp:'صحيح. القرصنة الناشطة دافعها سياسي أو اجتماعي.'},{t:'Personal revenge never serves as a motive for cyber attacks.',a:false,exp:'خطأ. الانتقام الشخصي من الدوافع الموثقة.'},{t:'Cyber attacks motivated by competition among organizations are rare.',a:false,exp:'خطأ. التجسس الصناعي شائع.'}]},
+{n:'Network-level Attack Techniques',items:[{t:'Packet sniffing is a network-level attack technique.',a:true,exp:'صحيح. التنصت على الحزم تقنية هجوم على مستوى الشبكة.'},{t:'Phishing attacks are not categorized as network-level attack techniques.',a:false,exp:'الإجابة في الملف الأصلي: False.'},{t:'Denial-of-Service (DoS) attacks are network-level attack techniques.',a:true,exp:'صحيح. هجمات DoS تعمل على مستوى الشبكة.'},{t:'Cross-site scripting (XSS) attacks are specific to application-level techniques.',a:false,exp:'الإجابة في الملف الأصلي: False.'},{t:'SQL injection attacks are not considered network-level attack techniques.',a:false,exp:'الإجابة في الملف الأصلي: False.'}]},
+{n:'Reconnaissance Attacks',items:[{t:'Reconnaissance attacks involve gathering information about a target network.',a:true,exp:'صحيح. جمع معلومات عن الشبكة المستهدفة.'},{t:'Reconnaissance attacks always result in immediate harm to the network.',a:false,exp:'خطأ. لا تُسبب ضرراً فورياً بالضرورة.'},{t:'Port scanning is an example of a reconnaissance attack.',a:true,exp:'صحيح. فحص المنافذ من أشهر تقنيات الاستطلاع.'},{t:'Reconnaissance attacks do not require any technical skills or tools.',a:false,exp:'خطأ. تحتاج إلى أدوات ومهارات.'},{t:'Reconnaissance attacks are always detectable by security systems.',a:false,exp:'خطأ. بعضها سلبي وصعب الاكتشاف.'}]},
+{n:'Collecting Network Information',items:[{t:'Collecting network information is a harmless activity with no security risks.',a:false,exp:'خطأ. قد يُستخدم للتخطيط لهجمات.'},{t:'Network information can include IP addresses, open ports, and network topology.',a:true,exp:'صحيح. عناوين IP والمنافذ المفتوحة وطبولوجيا الشبكة.'},{t:'Collecting network information is only relevant for external threat actors.',a:false,exp:'خطأ. الداخلية والخارجية قد تجمع المعلومات.'},{t:'Network information collected during reconnaissance can be used to plan attacks.',a:true,exp:'صحيح. تُستخدم لتخطيط الهجمات اللاحقة.'},{t:'Collecting network information is time-consuming and inefficient.',a:false,exp:'خطأ. هناك أدوات آلية تجعلها سريعة.'}]},
+{n:'Examples of Reconnaissance Attacks',items:[{t:'Social engineering attacks are considered reconnaissance attacks.',a:true,exp:'صحيح. تُستخدم لجمع معلومات عن الهدف.'},{t:'Phishing attacks are not part of reconnaissance attacks.',a:false,exp:'خطأ. يمكن أن يكون جزءاً من الاستطلاع.'},{t:'Network scanning is an example of a reconnaissance attack.',a:true,exp:'صحيح. فحص الشبكة مثال شائع.'},{t:'Password guessing attacks are not classified as reconnaissance attacks.',a:false,exp:'الإجابة في الملف الأصلي: False.'},{t:'Website defacement is a form of reconnaissance attack.',a:false,exp:'خطأ. هجوم فعلي وليس استطلاعاً.'}]},
+{n:'Configuration Vulnerabilities',items:[{t:'Configuration vulnerabilities can occur due to insecure default settings.',a:true,exp:'صحيح. الإعدادات الافتراضية غير الآمنة مصدر رئيسي.'},{t:'Configuration vulnerabilities are not relevant as long as devices are physically secure.',a:false,exp:'خطأ. يمكن استغلالها عن بُعد.'},{t:'Strong password policies and access controls can mitigate configuration vulnerabilities.',a:true,exp:'صحيح. سياسات كلمات المرور وضوابط الوصول تقلل الثغرات.'},{t:'Configuration vulnerabilities are limited to software applications.',a:false,exp:'خطأ. تؤثر على أجهزة الشبكة أيضاً.'},{t:'Regular auditing can help identify and address configuration vulnerabilities.',a:true,exp:'صحيح. المراجعة المنتظمة تكتشف وتعالج الثغرات.'}]},
+{n:'Security Policy Vulnerabilities',items:[{t:'Security policy vulnerabilities are related to weaknesses in physical security measures.',a:false,exp:'خطأ. تتعلق بضعف السياسات ذاتها.'},{t:'Security policy vulnerabilities occur when policies are not properly communicated or enforced.',a:true,exp:'صحيح. عدم التواصل الصحيح وعدم التطبيق يُنشئ ثغرات.'},{t:'Security policy vulnerabilities do not impact overall security posture.',a:false,exp:'خطأ. تؤثر سلباً على الوضع الأمني.'},{t:'Regular security awareness training can help mitigate policy vulnerabilities.',a:true,exp:'صحيح. التدريب المنتظم يقلل الثغرات.'},{t:'Security policy vulnerabilities are only relevant for large organizations.',a:false,exp:'خطأ. تؤثر على الجميع.'}]},
+{n:'Risk',items:[{t:'Risk refers to the absolute certainty of a network security incident occurring.',a:false,exp:'خطأ. المخاطرة تشير إلى الاحتمالية وليس اليقين.'},{t:'Risk assessment helps in identifying and prioritizing potential security risks.',a:true,exp:'صحيح. يساعد في تحديد وترتيب أولويات المخاطر.'},{t:'Risk can be eliminated entirely through robust security controls.',a:false,exp:'خطأ. لا يمكن القضاء على المخاطر كلياً.'},{t:'Risk management involves assessing, mitigating, and monitoring risks.',a:true,exp:'صحيح. التقييم والتخفيف والمراقبة المستمرة.'},{t:'Risk is not a dynamic concept and remains constant.',a:false,exp:'خطأ. المخاطر ديناميكية تتغير مع التقنيات.'}]},
+{n:'Examples of Risks',items:[{t:'Unauthorized access to sensitive information is a risk.',a:true,exp:'صحيح. من أكبر المخاطر الأمنية.'},{t:'Loss or theft of network devices does not pose any risk.',a:false,exp:'خطأ. خطر أمني كبير.'},{t:'Disruption of network services due to hardware failure is not a risk.',a:false,exp:'خطأ. خطر حقيقي على استمرارية الأعمال.'},{t:'Financial loss due to security breaches is not considered a risk.',a:false,exp:'خطأ. الخسارة المالية خطر جسيم.'},{t:'Reputation damage caused by a security incident is a risk.',a:true,exp:'صحيح. الضرر بالسمعة خطر حقيقي ومكلف.'}]},
+{n:'Attack',items:[{t:'An attack refers to any intentional action that compromises network security.',a:true,exp:'صحيح. أي فعل متعمد يُضرّ بأمن الشبكة.'},{t:'Attacks on network security are always successful and cannot be prevented.',a:false,exp:'خطأ. يمكن منعها وإحباطها.'},{t:'Attacks can only target network devices and not network traffic.',a:false,exp:'خطأ. يمكن استهداف الأجهزة وحركة المرور والبيانات.'},{t:'Attacks can lead to unauthorized access, data breaches, and system malfunctions.',a:true,exp:'صحيح. وصول غير مصرح وتسرب بيانات وخلل في الأنظمة.'},{t:'Attacks do not have any negative consequences for organizations.',a:false,exp:'خطأ. لها عواقب وخيمة.'}]},
+{n:'Unstructured External Threats',items:[{t:'Unstructured external threats refer to random attacks by individual hackers.',a:true,exp:'صحيح. هجمات عشوائية من أفراد.'},{t:'Unstructured external threats do not require any specialized skills or tools.',a:false,exp:'خطأ. تحتاج إلى أدوات ومعرفة.'},{t:'Unstructured external threats are less likely to cause significant damage.',a:false,exp:'خطأ. يمكنها أن تُسبّب ضرراً كبيراً.'},{t:'Unstructured external threats often rely on automated scanning tools.',a:true,exp:'صحيح. غالباً تستخدم أدوات فحص آلية.'},{t:'Unstructured external threats are typically motivated by political reasons.',a:false,exp:'خطأ. غالباً الفضول أو المكاسب الشخصية.'}]},
+{n:'Threat Actors/Agents',items:[{t:'Threat actors/agents can only be individuals and not organizations.',a:false,exp:'خطأ. يمكن أن تكون منظمات ودول ومجموعات.'},{t:'Threat actors/agents can be both internal and external.',a:true,exp:'صحيح. داخلية (موظفون) أو خارجية (قراصنة).'},{t:'Threat actors/agents always have malicious intent.',a:false,exp:'خطأ. بعضها يتصرف بحسن نية.'},{t:'Threat actors/agents are always highly skilled.',a:false,exp:'خطأ. بعضهم مبتدئون يستخدمون أدوات جاهزة.'},{t:'Identifying threat actors helps develop effective security strategies.',a:true,exp:'صحيح. معرفتها تساعد في بناء استراتيجيات فعّالة.'}]},
+{n:'Types of Threat Actors',items:[{t:'Insider threats refer to threats from external sources like hackers.',a:false,exp:'خطأ. التهديدات الداخلية تأتي من الداخل.'},{t:'Nation-state actors are sponsored by governments to conduct cyber espionage.',a:true,exp:'صحيح. مدعومة من دول للتجسس أو التخريب.'},{t:'Hacktivists engage in hacking for personal financial gain.',a:false,exp:'خطأ. دوافعهم سياسية أو اجتماعية.'},{t:'Organized crime groups primarily target individuals for personal gain.',a:false,exp:'خطأ. تستهدف المنظمات الكبيرة.'},{t:'Script kiddies lack advanced skills and use pre-existing tools.',a:true,exp:'صحيح. يعتمدون على أدوات جاهزة.'}]},
+{n:'Vulnerability',items:[{t:'Vulnerability refers to the likelihood of a network security attack occurring.',a:false,exp:'خطأ. الثغرة هي ضعف يمكن استغلاله، وليس الاحتمالية.'},{t:'Vulnerability can be caused by flaws in network design, configuration, or software.',a:true,exp:'صحيح. تنشأ من عيوب في التصميم أو التكوين أو البرامج.'},{t:'Vulnerabilities cannot be identified and patched proactively.',a:false,exp:'خطأ. يمكن اكتشافها وإصلاحها استباقياً.'},{t:'Vulnerabilities are static and do not change over time.',a:false,exp:'خطأ. ديناميكية تتغير مع تطور الأنظمة.'},{t:'Regular vulnerability assessments can help identify and mitigate vulnerabilities.',a:true,exp:'صحيح. التقييمات المنتظمة تكتشف وتعالج الثغرات.'}]},
+{n:'Technological Vulnerabilities',items:[{t:'Technological vulnerabilities are limited to hardware-related issues only.',a:false,exp:'خطأ. تشمل البرامج والبروتوكولات.'},{t:'Technological vulnerabilities can include software bugs, coding errors, and protocol weaknesses.',a:true,exp:'صحيح. أخطاء البرامج والترميز وضعف البروتوكولات.'},{t:'Technological vulnerabilities are not relevant in modern network environments.',a:false,exp:'خطأ. بالغة الأهمية.'},{t:'Technological vulnerabilities can be exploited to gain unauthorized access.',a:true,exp:'صحيح. استغلالها يُمكّن من الوصول غير المصرح.'},{t:'Technological vulnerabilities cannot be mitigated through security patches.',a:false,exp:'خطأ. التصحيحات والتحديثات هي الطريقة الرئيسية.'}]},
+{n:'Network Security Attacks',items:[{t:'Network security attacks are only targeted at large organizations.',a:false,exp:'خطأ. تستهدف الأفراد والمنظمات الصغيرة والكبيرة.'},{t:'Network security attacks can result in unauthorized access, disclosure, or modification of data.',a:true,exp:'صحيح. وصول أو إفصاح أو تعديل غير مصرح.'},{t:'Network security attacks are always initiated by external threat actors.',a:false,exp:'خطأ. يمكن أن تنشأ من مصادر داخلية.'},{t:'Network security attacks can impact availability, integrity, and confidentiality.',a:true,exp:'صحيح. تؤثر على التوفرية والنزاهة والسرية.'},{t:'Network security attacks cannot be prevented through proactive security measures.',a:false,exp:'خطأ. الإجراءات الاستباقية فعّالة.'}]},
+{n:'Asset',items:[{t:'In network security, assets refer to physical devices only.',a:false,exp:'خطأ. الأصول تشمل البيانات والبرمجيات والأجهزة والبنية التحتية.'},{t:'Assets can include sensitive data, software, hardware, and network infrastructure.',a:true,exp:'صحيح. البيانات والبرامج والأجهزة والبنية التحتية.'},{t:'Assets are not valuable targets for network security attacks.',a:false,exp:'خطأ. الأصول هي الهدف الرئيسي.'},{t:'Identifying and prioritizing assets helps allocate appropriate security resources.',a:true,exp:'صحيح. يساعد في توزيع موارد الأمن.'},{t:'Assets do not require protection once connected to a network.',a:false,exp:'خطأ. تحتاج إلى حماية مستمرة.'}]},
+{n:'Threat',items:[{t:'A threat is a potential event that can exploit a vulnerability and cause harm.',a:true,exp:'صحيح. حدث محتمل يمكنه استغلال ثغرة والإضرار بالأمن.'},{t:'Threats are always intentional and malicious.',a:false,exp:'خطأ. بعض التهديدات غير متعمدة.'},{t:'Threats can originate from both internal and external sources.',a:true,exp:'صحيح. داخلية وخارجية.'},{t:'Threats do not evolve or change over time.',a:false,exp:'خطأ. تتطور باستمرار.'},{t:'Implementing security measures can completely eliminate all threats.',a:false,exp:'خطأ. لا يمكن القضاء على جميع التهديدات.'}]},
+{n:'Network Weaknesses',items:[{t:'Network weaknesses are inherent flaws in network design and implementation.',a:true,exp:'صحيح. عيوب متأصلة في التصميم والتنفيذ.'},{t:'Network weaknesses do not pose any security risks.',a:false,exp:'خطأ. تُشكّل مخاطر أمنية كبيرة.'},{t:'Regular vulnerability assessments can help identify network weaknesses.',a:true,exp:'صحيح. التقييمات المنتظمة تكتشف نقاط الضعف.'},{t:'Network weaknesses are static and do not change over time.',a:false,exp:'خطأ. تتغير مع تطور التقنيات.'},{t:'Network weaknesses can be easily addressed without impacting functionality.',a:false,exp:'خطأ. معالجتها قد تؤثر على وظائف الشبكة.'}]},
+{n:'Structured External Threats',items:[{t:'Structured external threats refer to well-organized and coordinated attacks.',a:true,exp:'صحيح. هجمات منسقة وجيدة التنظيم.'},{t:'Structured external threats are always motivated by financial gain.',a:false,exp:'خطأ. دوافعها متنوعة: تجسس وتخريب.'},{t:'Structured external threats are easier to detect than unstructured threats.',a:false,exp:'خطأ. أصعب في الكشف والتخفيف.'},{t:'Structured external threats often involve complex attack techniques.',a:true,exp:'صحيح. تستخدم تقنيات معقدة.'},{t:'Structured external threats are less likely to target critical assets.',a:false,exp:'خطأ. تستهدف الأصول الحيوية بشكل خاص.'}]}];
+
+function bTF(){var r=[],i=1;TT.forEach(function(tp){tp.items.forEach(function(it){r.push({id:'tf'+i++,type:'tf',topic:tp.n,text:it.t,answer:it.a,exp:it.exp});});});return r;}
+var MQS=MQ.map(function(q){return Object.assign({},q,{type:'mc'});});
+var TQS=bTF();
+var AQ=[],CF='all',ANS={},SO={},ES={};
+function sh(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function init(){
+  var m=MQS.map(function(q){return Object.assign({},q,{opts:sh(q.opts)});});
+  var t=TQS.map(function(q){var o=sh([{t:"True",c:q.answer},{t:"False",c:!q.answer}]);return Object.assign({},q,{opts:o});});
+  AQ=sh(m.concat(t));
+}
+function gV(){
+  if(CF==='mc')return AQ.filter(function(q){return q.type==='mc';});
+  if(CF==='tf')return AQ.filter(function(q){return q.type==='tf';});
+  if(CF==='wrong')return AQ.filter(function(q){return ANS[q.id]&&ANS[q.id].tp!=='skip'&&!ANS[q.id].ok;});
+  if(CF==='un')return AQ.filter(function(q){return !ANS[q.id];});
+  return AQ;
+}
+function upS(){
+  var tot=AQ.length,vs=Object.values(ANS);
+  var an=vs.filter(function(a){return a.tp!=='skip';}),sk=vs.filter(function(a){return a.tp==='skip';});
+  var ok=an.filter(function(a){return a.ok;}).length,wr=an.filter(function(a){return !a.ok;}).length;
+  var dn=an.length+sk.length;
+  document.getElementById('stt').textContent=tot;
+  document.getElementById('stc').textContent=ok;
+  document.getElementById('stw').textContent=wr;
+  document.getElementById('sts').textContent=sk.length;
+  document.getElementById('hs').textContent=dn+' / '+tot+' سؤال تم التفاعل معه';
+  document.getElementById('pb').style.width=tot>0?(dn/tot*100)+'%':'0%';
+}
+var LS=['أ','ب','ج','د','ه','و'];
+function rC(q,n){
+  var tf=q.type==='tf';
+  var os=q.opts.map(function(o,i){return '<div class="opt" id="o-'+q.id+'-'+i+'" onclick="sO(\''+q.id+'\','+i+')"><span class="ol">'+LS[i]+'</span><span>'+o.t+'</span></div>';}).join('');
+  var tt=tf?'<span class="tt">['+q.topic+']</span>':'';
+  var dis=ANS[q.id]?'disabled':'';
+  return '<div class="qc" id="c-'+q.id+'"><div class="qh"><span class="qb '+(tf?'tf':'mc')+'">'+(tf?'صح/خطأ':'اختياري')+' #'+n+'</span><div class="qt">'+tt+q.text+'</div></div><div class="opts">'+os+'</div><div class="qf"><button class="fb fc" id="ck-'+q.id+'" onclick="chk(\''+q.id+'\')" '+dis+'>✓ تحقق</button><button class="fb fs" id="sk-'+q.id+'" onclick="skp(\''+q.id+'\')" '+dis+'>← تجاوز</button><button class="fb fe" onclick="tE(\''+q.id+'\')">💡 تفسير</button><span id="ri-'+q.id+'" class="ri"></span></div><div class="ex'+(ES[q.id]?' show':'')+'" id="ex-'+q.id+'">'+q.exp+'</div></div>';
+}
+function rAll(){
+  var v=gV(),ma=document.getElementById('ma');
+  if(!v.length){ma.innerHTML='<div class="empty">لا توجد أسئلة في هذا التصنيف</div>';upS();return;}
+  ma.innerHTML=v.map(function(q,i){return rC(q,i+1);}).join('');
+  v.forEach(function(q){if(ANS[q.id])apUI(q);});
+  upS();
+}
+function sO(id,i){
+  if(ANS[id])return;
+  var q=AQ.find(function(x){return x.id===id;});
+  q.opts.forEach(function(_,j){var e=document.getElementById('o-'+id+'-'+j);if(e)e.classList.remove('sel');});
+  SO[id]=i;
+  var el=document.getElementById('o-'+id+'-'+i);
+  if(el)el.classList.add('sel');
+}
+function chk(id){
+  if(ANS[id])return;
+  var q=AQ.find(function(x){return x.id===id;});
+  var si=SO[id];
+  if(si===undefined){alert('اختر إجابة أولاً');return;}
+  ANS[id]={ok:q.opts[si].c,tp:'ans'};
+  apUI(q);upS();
+}
+function apUI(q){
+  var id=q.id,a=ANS[id];if(!a)return;
+  if(a.tp==='skip'){
+    var cd=document.getElementById('c-'+id);if(cd)cd.classList.add('sc');
+    var ri=document.getElementById('ri-'+id);if(ri)ri.textContent='⏭';
+    dQ(id);return;
+  }
+  var si=SO[id];
+  q.opts.forEach(function(o,i){
+    var e=document.getElementById('o-'+id+'-'+i);if(!e)return;
+    e.classList.remove('sel');e.classList.add('lk');
+    if(o.c)e.classList.add('cor');
+    else if(i===si&&!o.c)e.classList.add('wrg');
+  });
+  var ri=document.getElementById('ri-'+id);if(ri)ri.textContent=a.ok?'✅':'❌';
+  var cd=document.getElementById('c-'+id);
+  if(cd){cd.classList.remove('cc','wc','sc');cd.classList.add(a.ok?'cc':'wc');}
+  dQ(id);
+  if(!a.ok){var ex=document.getElementById('ex-'+id);if(ex){ex.classList.add('show');ES[id]=true;}}
+}
+function skp(id){
+  if(ANS[id])return;
+  ANS[id]={ok:false,tp:'skip'};
+  apUI(AQ.find(function(x){return x.id===id;}));
+  upS();
+}
+function dQ(id){
+  var c=document.getElementById('ck-'+id),s=document.getElementById('sk-'+id);
+  if(c)c.disabled=true;if(s)s.disabled=true;
+  document.querySelectorAll('[id^="o-'+id+'-"]').forEach(function(e){e.classList.add('lk');});
+}
+function tE(id){
+  var ex=document.getElementById('ex-'+id);if(!ex)return;
+  if(ex.classList.contains('show')){ex.classList.remove('show');ES[id]=false;}
+  else{ex.classList.add('show');ES[id]=true;}
+}
+function sAll(){ANS={};SO={};ES={};init();document.getElementById('ss').style.display='none';document.getElementById('ma').style.display='';rAll();window.scrollTo({top:0,behavior:'smooth'});}
+function resetAll(){ANS={};SO={};ES={};document.getElementById('ss').style.display='none';document.getElementById('ma').style.display='';rAll();window.scrollTo({top:0,behavior:'smooth'});}
+function fTab(t,el){CF=t;document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});el.classList.add('on');document.getElementById('ss').style.display='none';document.getElementById('ma').style.display='';rAll();}
+function shRes(){
+  var tot=AQ.length,vs=Object.values(ANS);
+  var an=vs.filter(function(a){return a.tp!=='skip';}),sk=vs.filter(function(a){return a.tp==='skip';});
+  var ok=an.filter(function(a){return a.ok;}).length,wr=an.filter(function(a){return !a.ok;}).length;
+  var un=tot-an.length-sk.length,pct=tot>0?Math.round(ok/tot*100):0;
+  document.getElementById('sp').textContent=pct+'%';
+  document.getElementById('sc1').textContent=tot;
+  document.getElementById('sc2').textContent=ok;
+  document.getElementById('sc3').textContent=wr;
+  document.getElementById('sc4').textContent=sk.length;
+  document.getElementById('sc5').textContent=un;
+  document.getElementById('ma').style.display='none';
+  document.getElementById('ss').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function bk(){document.getElementById('ss').style.display='none';document.getElementById('ma').style.display='';}
+function revAll(){
+  var v=gV();
+  v.forEach(function(q){
+    if(!ANS[q.id]){var ci=q.opts.findIndex(function(o){return o.c;});SO[q.id]=ci;ANS[q.id]={ok:true,tp:'ans'};}
+    apUI(q);ES[q.id]=true;
+    var ex=document.getElementById('ex-'+q.id);if(ex)ex.classList.add('show');
+  });
+  upS();
+}
+window.addEventListener('scroll',function(){var b=document.getElementById('st');if(window.scrollY>300)b.classList.add('show');else b.classList.remove('show');});
+init();rAll();
+</script></body></html>
